@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Réserve ton appel — Challenge 3 jours</title>
+<meta name="description" content="Réserve ton appel avec l’équipe d’Anthony Sirius pour rejoindre le challenge de 3 jours.">
+<meta name="theme-color" content="#050607">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Anton';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/anton-400.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/poppins-400.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/poppins-600.woff2) format('woff2')}
+:root{
+  --rouge:#AE0000;--noir:#050607;--blanc:#FFFFFF;
+  --texte-2:rgba(255,255,255,.68);--texte-3:rgba(255,255,255,.48);
+  --surface:rgba(255,255,255,.035);--surface-2:rgba(255,255,255,.06);
+  --bord:rgba(255,255,255,.10);--bord-2:rgba(255,255,255,.18);
+  --font-display:'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-ui:'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--noir);color:var(--blanc);font-family:var(--font-ui);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+p,h1,h2,h3{margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blanc);outline-offset:3px}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
+.page{max-width:620px;margin:0 auto;padding:28px 18px 64px}
+
+.bandeau{background:var(--rouge);text-align:center;padding:10px 16px;font-size:13px;font-weight:600}
+.profil{display:flex;align-items:center;justify-content:center;gap:12px}
+.profil img{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--noir),0 0 0 3px var(--rouge)}
+.profil b{display:block;font-weight:600;font-size:15px}
+.profil span{display:block;font-size:12px;color:var(--texte-2)}
+h1{margin-top:22px;text-align:center;font-family:var(--font-display);font-weight:400;text-transform:uppercase;word-spacing:.12em;font-size:clamp(32px, 8vw, 48px);line-height:1.16;text-wrap:balance}
+.aplat{padding:0 .12em;background:linear-gradient(var(--rouge),var(--rouge)) 0 50% / 100% .92em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.chapo{margin-top:14px;text-align:center;color:var(--texte-2);text-wrap:balance}
+.info{margin-top:22px;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--bord-2);border-left:3px solid var(--rouge);background:var(--surface);font-size:14px;color:var(--texte-2)}
+.info b{color:var(--blanc);font-weight:600}
+.info .i{flex:none;margin-top:2px;color:var(--rouge)}
+
+.etape{margin-top:30px}
+.etape-titre{display:flex;align-items:center;gap:10px;font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.etape-titre .n{display:grid;place-items:center;width:24px;height:24px;background:var(--rouge);font-size:12px;letter-spacing:0}
+.note{margin-top:6px;font-size:13px;color:var(--texte-3)}
+
+.jours{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.jour{padding:12px 6px;border:1px solid var(--bord-2);background:var(--surface-2);border-radius:2px;cursor:pointer;text-align:center}
+.jour b{display:block;font-family:var(--font-display);font-weight:400;font-size:22px;text-transform:uppercase;line-height:1.1}
+.jour span{display:block;margin-top:2px;font-size:12px;color:var(--texte-2)}
+.jour[aria-pressed="true"]{background:var(--rouge);border-color:var(--rouge)}
+.jour[aria-pressed="true"] span{color:rgba(255,255,255,.85)}
+.jour:disabled{opacity:.35;cursor:not-allowed}
+.heures{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.heure{min-height:46px;border:1px solid var(--bord-2);background:transparent;border-radius:2px;cursor:pointer;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.heure:hover{border-color:var(--blanc)}
+.heure[aria-pressed="true"]{background:var(--blanc);color:var(--noir);border-color:var(--blanc)}
+.vide{margin-top:12px;padding:18px;border:1px dashed var(--bord-2);text-align:center;font-size:14px;color:var(--texte-2)}
+
+form{margin-top:14px}
+.choisi{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--rouge);background:rgba(174,0,0,.12);font-weight:600;font-size:15px}
+.choisi button{background:none;border:0;padding:4px;cursor:pointer;font-size:13px;font-weight:600;color:var(--texte-2);text-decoration:underline}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.champ{margin-top:14px}
+.champ > label,.champ legend{display:block;padding:0;margin-bottom:6px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+fieldset.champ{border:0;padding:0;margin:14px 0 0;min-width:0}
+.saisie{display:block;width:100%;height:50px;padding:0 13px;border-radius:2px;background:var(--surface-2);border:1px solid var(--bord-2);color:var(--blanc);font-size:16px;-webkit-appearance:none;appearance:none}
+.saisie:focus{outline:none;border-color:var(--blanc);box-shadow:inset 3px 0 0 var(--rouge)}
+.saisie.invalide{border-color:var(--rouge);box-shadow:inset 3px 0 0 var(--rouge)}
+.tel{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px}
+select.saisie{cursor:pointer;padding-right:26px;background-image:linear-gradient(45deg,transparent 50%,var(--blanc) 50%),linear-gradient(135deg,var(--blanc) 50%,transparent 50%);background-position:calc(100% - 16px) 22px,calc(100% - 11px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+select.saisie option{background:var(--noir)}
+.apercu{margin-top:6px;font-size:13px;color:var(--texte-3)}
+.apercu.ok{color:var(--texte-2)}
+.radios{display:grid;gap:8px}
+.radios label{position:relative;cursor:pointer}
+.radios input{position:absolute;opacity:0}
+.radios span{display:block;padding:12px 14px;border:1px solid var(--bord-2);background:var(--surface-2);border-radius:2px;font-size:15px}
+.radios input:checked + span{background:var(--rouge);border-color:var(--rouge)}
+.radios input:focus-visible + span{outline:2px solid var(--blanc);outline-offset:2px}
+.radios.invalide span{border-color:var(--rouge)}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13px;color:var(--texte-2);cursor:pointer}
+.consent input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--rouge)}
+.consent.manque span{color:var(--blanc)}
+.consent a{color:var(--blanc);text-decoration:underline}
+.consent.manque input{outline:2px solid var(--rouge);outline-offset:2px}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.erreur{margin-top:14px;border-left:3px solid var(--rouge);padding:2px 0 2px 12px;font-size:14px}
+.bouton{margin-top:20px;width:100%;min-height:60px;display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:2px;cursor:pointer;background:var(--rouge);color:var(--blanc);font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.bouton:disabled{opacity:.6;cursor:wait}
+.bouton.clair{background:var(--blanc);color:var(--noir)}
+
+.merci{margin-top:30px;text-align:center}
+.rond{width:64px;height:64px;margin:0 auto;display:grid;place-items:center;background:var(--rouge)}
+.rond .i{width:28px;height:28px;stroke-width:2.5}
+.merci h2{margin-top:20px;font-family:var(--font-display);font-weight:400;font-size:36px;text-transform:uppercase;word-spacing:.1em;line-height:1.15}
+.merci .quand{margin-top:16px;padding:16px;border:1px solid var(--bord-2);font-weight:600;font-size:18px}
+.merci p{margin-top:14px;color:var(--texte-2)}
+footer{margin-top:48px;text-align:center;font-size:12px;color:var(--texte-3)}
+footer a{color:var(--texte-2)}
+[hidden]{display:none !important}
+@media (max-width:420px){ .deux{grid-template-columns:1fr;gap:0} }
+.nuit{grid-column:1/-1;margin:4px 0 0;font-size:13px;color:rgba(255,255,255,.6)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-agenda" viewBox="0 0 24 24"><path d="M3 6h18v15H3zM3 10h18M8 3v5M16 3v5"/></symbol>
+</svg>
+
+<div class="bandeau">Challenge 3 jours · Réservation de ton appel</div>
+
+<main class="page">
+  <div class="profil">
+    <img src="img/anthony-profil.webp" alt="" width="44" height="44">
+    <div><b>Anthony Sirius</b><span>IA Money Club</span></div>
+  </div>
+
+  <div id="reservation">
+    <h1>Réserve ton appel pour <span class="aplat">rejoindre le challenge.</span></h1>
+    <p class="chapo">Choisis ton créneau. Un membre de l’équipe t’appelle à cette heure-là pour valider ta place.</p>
+    <p class="info"><svg class="i"><use href="#i-info"/></svg><span>Le challenge est gratuit. <b>Pour y participer, il faut l’outil IA partenaire (entre 50 et 200&nbsp;$ par mois).</b> On t’explique tout pendant l’appel.</span></p>
+
+    <!-- 1. Le créneau -->
+    <section class="etape" id="etapeCreneau">
+      <p class="etape-titre"><span class="n">1</span>Choisis ton créneau</p>
+      <p class="note" id="noteHeure">Heures de Paris. Appel de <span data-duree>20</span>&nbsp;minutes.</p>
+      <div class="jours" id="jours"></div>
+      <div class="heures" id="heures"></div>
+      <p class="vide" id="vide" hidden></p>
+    </section>
+
+    <!-- 2. Les infos -->
+    <section class="etape" id="etapeInfos" hidden>
+      <p class="etape-titre"><span class="n">2</span>Tes infos</p>
+      <form id="form" novalidate>
+        <p class="choisi"><span id="choisiTexte"></span><button type="button" id="changer">Changer</button></p>
+        <div class="deux">
+          <div class="champ"><label for="prenom">Prénom</label><input class="saisie" id="prenom" autocomplete="given-name" required maxlength="80"></div>
+          <div class="champ"><label for="nom">Nom</label><input class="saisie" id="nom" autocomplete="family-name" maxlength="80"></div>
+        </div>
+        <div class="champ"><label for="email">E-mail</label><input class="saisie" id="email" type="email" autocomplete="email" inputmode="email" required maxlength="160"></div>
+        <div class="champ">
+          <label for="phone">Téléphone (WhatsApp)</label>
+          <div class="tel"><select class="saisie" id="country" aria-label="Indicatif"></select><input class="saisie" id="phone" type="tel" autocomplete="tel-national" inputmode="tel" required></div>
+          <p class="apercu" id="telApercu"></p>
+        </div>
+        <fieldset class="champ">
+          <legend>Es-tu prêt à investir entre 50 et 200&nbsp;$ par mois pour lancer ton activité&nbsp;?</legend>
+          <div class="radios" id="budget">
+            <label><input type="radio" name="budget" value="oui"><span>Oui</span></label>
+            <label><input type="radio" name="budget" value="plus_tard"><span>Oui, mais pas tout de suite</span></label>
+            <label><input type="radio" name="budget" value="non"><span>Non</span></label>
+          </div>
+        </fieldset>
+        <label class="consent" id="consentBloc"><input type="checkbox" id="consent"><span>J’accepte d’être appelé sur ce numéro et de recevoir un message WhatsApp ou SMS au sujet de mon appel. L’appel peut être enregistré pour la qualité du suivi. <a href="/legal#confidentialite" target="_blank" rel="noopener">Confidentialité</a></span></label>
+        <div class="hp" aria-hidden="true"><label>Entreprise <input id="company" tabindex="-1" autocomplete="off"></label></div>
+        <p class="erreur" id="erreur" role="alert" hidden></p>
+        <button class="bouton" id="envoyer" type="submit">Réserver mon appel</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- 3. C'est réservé -->
+  <section class="merci" id="merci" hidden tabindex="-1">
+    <div class="rond"><svg class="i"><use href="#i-coche"/></svg></div>
+    <h2>C’est réservé&nbsp;!</h2>
+    <p class="quand" id="merciQuand"></p>
+    <p id="merciTel"></p>
+    <p>Garde ton téléphone près de toi à l’heure de l’appel.</p>
+    <button class="bouton clair" type="button" id="agenda"><svg class="i"><use href="#i-agenda"/></svg>Ajouter à mon agenda</button>
+  </section>
+
+  <footer>Anthony Sirius — IA Money Club · <a href="/legal#mentions" target="_blank" rel="noopener">Mentions légales</a> · <a href="/legal#confidentialite" target="_blank" rel="noopener">Confidentialité</a></footer>
+</main>
+
+<script>
+/* ============================================================
+   CONFIGURATION
+   ============================================================ */
+var SUPABASE_URL = 'https://mmpazpnzkmianenkfyiv.supabase.co';
+var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1tcGF6cG56a21pYW5lbmtmeWl2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMzMDgwOTcsImV4cCI6MjEwODg4NDA5N30.UhmwlOXXjj-q6MB1qR_uBNCd7anEkgYdk2Egp_9R6RA';
+var PIXEL_META = '2199469941000913';
+var SOURCE = 'webinaire-challenge';
+
+var PAYS = [
+  ['FR','France','33'],['BE','Belgique','32'],['CH','Suisse','41'],['LU','Luxembourg','352'],['MC','Monaco','377'],
+  ['CA','Canada','1'],['US','États-Unis','1'],['MA','Maroc','212'],['DZ','Algérie','213'],['TN','Tunisie','216'],
+  ['SN','Sénégal','221'],['CI','Côte d\'Ivoire','225'],['CM','Cameroun','237'],['CD','RD Congo','243'],['CG','Congo','242'],
+  ['GA','Gabon','241'],['ML','Mali','223'],['BF','Burkina Faso','226'],['NE','Niger','227'],['TG','Togo','228'],
+  ['BJ','Bénin','229'],['GN','Guinée','224'],['MG','Madagascar','261'],['MU','Maurice','230'],['RE','La Réunion','262'],
+  ['GP','Guadeloupe','590'],['MQ','Martinique','596'],['GF','Guyane','594'],['PF','Polynésie fr.','689'],['NC','Nouvelle-Calédonie','687'],
+  ['HT','Haïti','509'],['ES','Espagne','34'],['PT','Portugal','351'],['IT','Italie','39'],['DE','Allemagne','49'],
+  ['NL','Pays-Bas','31'],['GB','Royaume-Uni','44'],['IE','Irlande','353'],['TR','Turquie','90'],['AE','Émirats arabes unis','971'],
+  ['EG','Égypte','20'],['LB','Liban','961'],['IL','Israël','972'],['SA','Arabie saoudite','966'],['QA','Qatar','974']
+];
+var ZERO_GARDE = ['225', '39'];
+function versE164(indicatif, brut){
+  if (!indicatif) return '';
+  var texte = String(brut).trim(), chiffres = texte.replace(/\D/g, '');
+  if (/^\+/.test(texte) && chiffres.indexOf(indicatif) === 0) chiffres = chiffres.slice(String(indicatif).length);
+  else if (chiffres.indexOf('00' + indicatif) === 0) chiffres = chiffres.slice(2 + String(indicatif).length);
+  if (ZERO_GARDE.indexOf(String(indicatif)) === -1) chiffres = chiffres.replace(/^0+/, '');
+  return chiffres ? '+' + indicatif + chiffres : '';
+}
+
+/* ---------- Pixel Meta ---------- */
+if (PIXEL_META){
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL_META); fbq('track', 'PageView');
+}
+
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- La source : lien du live, ou visite gardée de la page webinaire ---------- */
+  var utm = {};
+  try {
+    var q = new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){ if (q.get(k)) utm[k] = q.get(k); });
+    if (!Object.keys(utm).length){
+      var garde = localStorage.getItem('webinaire_source') || sessionStorage.getItem('webinaire_source');
+      if (garde) utm = JSON.parse(garde) || {};
+    }
+  } catch (e) {}
+  var cookie = function(n){ var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; };
+
+  /* ---------- Les dates, toujours à l'heure de Paris ---------- */
+  var fJour = new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris', weekday:'short', day:'numeric' });
+  var fJourLong = new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris', weekday:'long', day:'numeric', month:'long' });
+  var fCle = new Intl.DateTimeFormat('fr-CA', { timeZone:'Europe/Paris', year:'numeric', month:'2-digit', day:'2-digit' });
+  var fHeure = new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris', hour:'2-digit', minute:'2-digit' });
+  var heure = function(d){ return fHeure.format(d).replace(':', ' h '); };
+  var maj = function(t){ return t.charAt(0).toUpperCase() + t.slice(1); };
+  try {
+    var ici = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (ici && ici !== 'Europe/Paris') $('noteHeure').insertAdjacentText('beforeend', ' Attention : ce sont les heures de Paris, pas forcément les tiennes.');
+  } catch (e) {}
+
+  /* ---------- Les créneaux ---------- */
+  var creneaux = [], duree = 20, jourChoisi = null, choix = null;
+
+  function appel(fn, corps){
+    return fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
+      method:'POST',
+      headers:{ apikey:SUPABASE_ANON_KEY, Authorization:'Bearer ' + SUPABASE_ANON_KEY, 'Content-Type':'application/json' },
+      body: JSON.stringify(corps || {})
+    }).then(function(r){
+      return r.json().catch(function(){ return null; }).then(function(d){
+        if (!r.ok) throw new Error((d && d.message) || 'Erreur ' + r.status);
+        return d;
+      });
+    });
+  }
+
+  function charger(){
+    return appel('webi_creneaux').then(function(d){
+      duree = d.duree || 20;
+      document.querySelectorAll('[data-duree]').forEach(function(el){ el.textContent = duree; });
+      creneaux = (d.creneaux || []).map(function(x){ return new Date(x); });
+      dessiner();
+    }).catch(function(){
+      $('jours').innerHTML = ''; $('heures').innerHTML = '';
+      $('vide').textContent = 'Impossible de charger les créneaux. Recharge la page dans un instant.';
+      $('vide').hidden = false;
+    });
+  }
+
+  function dessiner(){
+    var parJour = {};
+    // Après minuit (avant 6 h), un créneau reste rangé avec la soirée de la veille.
+    creneaux.forEach(function(d){ var k = fCle.format(new Date(d.getTime() - 6 * 3600000)); (parJour[k] = parJour[k] || []).push(d); });
+    var cles = Object.keys(parJour).sort();
+    if (!cles.length){
+      $('jours').innerHTML = ''; $('heures').innerHTML = '';
+      $('vide').textContent = 'Tous les créneaux sont pris pour le moment. Reviens dans quelques minutes : des places se libèrent.';
+      $('vide').hidden = false;
+      return;
+    }
+    $('vide').hidden = true;
+    if (!jourChoisi || !parJour[jourChoisi]) jourChoisi = cles[0];
+    $('jours').innerHTML = cles.map(function(k){
+      var n = parJour[k].length;
+      return '<button type="button" class="jour" data-jour="' + k + '" aria-pressed="' + (k === jourChoisi) + '"><b>' + fJour.format(parJour[k][0]).replace('.', '') + '</b><span>' + n + ' créneau' + (n > 1 ? 'x' : '') + '</span></button>';
+    }).join('');
+    var nuit = false;
+    $('heures').innerHTML = parJour[jourChoisi].map(function(d){
+      if (fCle.format(d) !== jourChoisi) nuit = true;
+      return '<button type="button" class="heure" data-t="' + d.getTime() + '" aria-pressed="' + (choix && choix.getTime() === d.getTime()) + '">' + fHeure.format(d) + '</button>';
+    }).join('') + (nuit ? '<p class="nuit">Les créneaux après minuit sont dans la nuit qui suit.</p>' : '');
+  }
+
+  $('jours').addEventListener('click', function(e){
+    var b = e.target.closest('[data-jour]'); if (!b) return;
+    jourChoisi = b.getAttribute('data-jour'); dessiner();
+  });
+  $('heures').addEventListener('click', function(e){
+    var b = e.target.closest('[data-t]'); if (!b) return;
+    choix = new Date(Number(b.getAttribute('data-t')));
+    dessiner();
+    $('choisiTexte').textContent = maj(fJourLong.format(choix)) + ' à ' + heure(choix);
+    $('etapeInfos').hidden = false; $('erreur').hidden = true;
+    $('etapeInfos').scrollIntoView({ behavior:'smooth', block:'start' });
+    setTimeout(function(){ $('prenom').focus({ preventScroll:true }); }, 400);
+  });
+  $('changer').addEventListener('click', function(){
+    $('etapeCreneau').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  /* ---------- Le téléphone ---------- */
+  var sel = $('country'), tel = $('phone');
+  var vide = document.createElement('option'); vide.value = ''; vide.textContent = 'Indicatif'; vide.setAttribute('data-pays', ''); sel.appendChild(vide);
+  PAYS.forEach(function(p){ var o = document.createElement('option'); o.value = p[2]; o.textContent = p[0] + ' +' + p[2]; o.setAttribute('data-pays', p[1]); sel.appendChild(o); });
+  sel.value = '';
+  function e164(){ return versE164(sel.value, tel.value); }
+  function telValide(){
+    if (!sel.value) return false;
+    var national = e164().slice(1 + sel.value.length);
+    if (sel.value === '33') return /^[1-9]\d{8}$/.test(national);
+    return national.length >= 6 && national.length <= 13;
+  }
+  function majApercu(){
+    var o = sel.options[sel.selectedIndex], n = e164(), ap = $('telApercu');
+    ap.classList.toggle('ok', telValide());
+    if (!sel.value) ap.textContent = 'Choisis d’abord l’indicatif de ton pays, puis écris ton numéro.';
+    else if (!n) ap.textContent = o.getAttribute('data-pays') + ' (+' + sel.value + ') · écris ton numéro';
+    else if (!telValide()) ap.textContent = n + ' · ce numéro semble incomplet';
+    else ap.textContent = 'On t’appellera au ' + n + ' (' + o.getAttribute('data-pays') + '). Vérifie-le.';
+  }
+  sel.addEventListener('change', function(){ sel.classList.remove('invalide'); majApercu(); });
+  tel.addEventListener('input', function(){ if (telValide()) tel.classList.remove('invalide'); majApercu(); });
+  majApercu();
+
+  /* ---------- L'envoi ---------- */
+  var envoi = false, reserve = null;
+  function erreur(t){ $('erreur').textContent = t; $('erreur').hidden = false; }
+
+  $('form').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (envoi) return;
+    $('erreur').hidden = true;
+    var prenom = $('prenom').value.trim(), email = $('email').value.trim();
+    var budget = (document.querySelector('input[name="budget"]:checked') || {}).value || '';
+    var ok = true;
+    $('prenom').classList.toggle('invalide', !prenom); if (!prenom) ok = false;
+    var mailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+    $('email').classList.toggle('invalide', !mailOk); if (!mailOk) ok = false;
+    if (!telValide()){ (sel.value ? tel : sel).classList.add('invalide'); ok = false; }
+    $('budget').classList.toggle('invalide', !budget); if (!budget) ok = false;
+    $('consentBloc').classList.toggle('manque', !$('consent').checked); if (!$('consent').checked) ok = false;
+    if (!choix){ erreur('Choisis d’abord un créneau.'); return; }
+    if (!ok){ erreur('Vérifie les champs en rouge.'); return; }
+    if ($('company').value){ return; }
+
+    envoi = true; $('envoyer').disabled = true; $('envoyer').textContent = 'Réservation…';
+    if (cookie('_fbc')) utm._fbc = cookie('_fbc');
+    if (cookie('_fbp')) utm._fbp = cookie('_fbp');
+    appel('webi_reserver', {
+      p_debut: choix.toISOString(), p_prenom: prenom, p_nom: $('nom').value.trim(), p_email: email,
+      p_telephone: e164(), p_budget: budget, p_page_url: location.href.slice(0, 500),
+      p_source: utm.utm_source ? SOURCE + ':' + utm.utm_source : SOURCE, p_utm: utm
+    }).then(function(){
+      reserve = choix;
+      if (window.fbq) fbq('track', 'Schedule');
+      $('reservation').hidden = true; $('merci').hidden = false;
+      $('merciQuand').textContent = maj(fJourLong.format(choix)) + ' à ' + heure(choix) + ' (heure de Paris)';
+      $('merciTel').textContent = 'On t’appelle au ' + e164() + '.';
+      window.scrollTo(0, 0); $('merci').focus();
+    }).catch(function(ex){
+      erreur(ex.message || 'La réservation n’a pas pu se faire. Réessaie.');
+      if (/pris/.test(ex.message)){ choix = null; $('etapeInfos').hidden = true; charger(); }
+    }).then(function(){
+      envoi = false; $('envoyer').disabled = false; $('envoyer').textContent = 'Réserver mon appel';
+    });
+  });
+
+  /* ---------- Ajouter à l'agenda (.ics) ---------- */
+  $('agenda').addEventListener('click', function(){
+    if (!reserve) return;
+    var z = function(d){ return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
+    var fin = new Date(reserve.getTime() + duree * 60000);
+    var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//IA Money Club//Appel//FR','BEGIN:VEVENT',
+      'UID:' + z(reserve) + '-' + Math.random().toString(36).slice(2) + '@iamoneyclub','DTSTAMP:' + z(new Date()),
+      'DTSTART:' + z(reserve),'DTEND:' + z(fin),'SUMMARY:Appel challenge 3 jours — équipe d\'Anthony Sirius',
+      'DESCRIPTION:Garde ton téléphone près de toi : on t\'appelle à cette heure-là.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type:'text/calendar' }));
+    a.download = 'appel-challenge.ics'; document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  charger();
+  setInterval(function(){ if (!$('reservation').hidden && !envoi) charger(); }, 30000);
+})();
+</script>
+</body>
+</html>
