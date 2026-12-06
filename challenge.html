@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Réserve ton appel — Challenge 3 jours</title>
-<meta name="description" content="Réserve ton appel avec l’équipe d’Anthony Sirius pour rejoindre le challenge de 3 jours.">
+<title>Réserve ton appel — Challenge 2 jours</title>
+<meta name="description" content="Réserve ton appel avec l’équipe d’Anthony Sirius pour rejoindre le challenge de 2 jours.">
 <meta name="theme-color" content="#050607">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -114,7 +114,7 @@ footer a{color:var(--texte-2)}
   <symbol id="i-agenda" viewBox="0 0 24 24"><path d="M3 6h18v15H3zM3 10h18M8 3v5M16 3v5"/></symbol>
 </svg>
 
-<div class="bandeau">Challenge 3 jours · Réservation de ton appel</div>
+<div class="bandeau">Challenge 2 jours · Réservation de ton appel</div>
 
 <main class="page">
   <div class="profil">
@@ -391,7 +391,7 @@ if (PIXEL_META){
     var fin = new Date(reserve.getTime() + duree * 60000);
     var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//IA Money Club//Appel//FR','BEGIN:VEVENT',
       'UID:' + z(reserve) + '-' + Math.random().toString(36).slice(2) + '@iamoneyclub','DTSTAMP:' + z(new Date()),
-      'DTSTART:' + z(reserve),'DTEND:' + z(fin),'SUMMARY:Appel challenge 3 jours — équipe d\'Anthony Sirius',
+      'DTSTART:' + z(reserve),'DTEND:' + z(fin),'SUMMARY:Appel challenge 2 jours — équipe d\'Anthony Sirius',
       'DESCRIPTION:Garde ton téléphone près de toi : on t\'appelle à cette heure-là.','END:VEVENT','END:VCALENDAR'].join('\r\n');
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([ics], { type:'text/calendar' }));
