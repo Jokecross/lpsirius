@@ -47,6 +47,7 @@ h1{margin-top:22px;text-align:center;font-family:var(--font-display);font-weight
 .etape-titre{display:flex;align-items:center;gap:10px;font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
 .etape-titre .n{display:grid;place-items:center;width:24px;height:24px;background:var(--rouge);font-size:12px;letter-spacing:0}
 .note{margin-top:6px;font-size:13px;color:var(--texte-3)}
+.fuseau{display:inline-block;margin-top:10px;padding:7px 12px;border:1px solid var(--rouge);border-left:3px solid var(--rouge);border-radius:2px;font-size:14px;font-weight:600;color:var(--blanc);background:rgba(174,0,0,.16)}
 
 .jours{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .jour{padding:12px 6px;border:1px solid var(--bord-2);background:var(--surface-2);border-radius:2px;cursor:pointer;text-align:center}
@@ -130,7 +131,8 @@ footer a{color:var(--texte-2)}
     <!-- 1. Le créneau -->
     <section class="etape" id="etapeCreneau">
       <p class="etape-titre"><span class="n">1</span>Choisis ton créneau</p>
-      <p class="note" id="noteHeure">Heures de Paris. Appel de <span data-duree>20</span>&nbsp;minutes.</p>
+      <p class="fuseau">Horaires en heure française (Paris)</p>
+      <p class="note" id="noteHeure">Appel de <span data-duree>20</span>&nbsp;minutes.</p>
       <div class="jours" id="jours"></div>
       <div class="heures" id="heures"></div>
       <p class="vide" id="vide" hidden></p>
@@ -244,7 +246,7 @@ if (PIXEL_META){
   var maj = function(t){ return t.charAt(0).toUpperCase() + t.slice(1); };
   try {
     var ici = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    if (ici && ici !== 'Europe/Paris') $('noteHeure').insertAdjacentText('beforeend', ' Attention : ce sont les heures de Paris, pas forcément les tiennes.');
+    if (ici && ici !== 'Europe/Paris') $('noteHeure').insertAdjacentText('beforeend', ' Attention : si tu n’es pas en France, ce n’est peut-être pas ton heure.');
   } catch (e) {}
 
   /* ---------- Les créneaux ---------- */
@@ -307,7 +309,7 @@ if (PIXEL_META){
     var b = e.target.closest('[data-t]'); if (!b) return;
     choix = new Date(Number(b.getAttribute('data-t')));
     dessiner();
-    $('choisiTexte').textContent = maj(fJourLong.format(choix)) + ' à ' + heure(choix);
+    $('choisiTexte').textContent = maj(fJourLong.format(choix)) + ' à ' + heure(choix) + ' (heure française)';
     $('etapeInfos').hidden = false; $('erreur').hidden = true;
     $('etapeInfos').scrollIntoView({ behavior:'smooth', block:'start' });
     setTimeout(function(){ $('prenom').focus({ preventScroll:true }); }, 400);
@@ -372,7 +374,7 @@ if (PIXEL_META){
       reserve = choix;
       if (window.fbq) fbq('track', 'Schedule');
       $('reservation').hidden = true; $('merci').hidden = false;
-      $('merciQuand').textContent = maj(fJourLong.format(choix)) + ' à ' + heure(choix) + ' (heure de Paris)';
+      $('merciQuand').textContent = maj(fJourLong.format(choix)) + ' à ' + heure(choix) + ' (heure française)';
       $('merciTel').textContent = 'On t’appelle au ' + e164() + '.';
       window.scrollTo(0, 0); $('merci').focus();
     }).catch(function(ex){
