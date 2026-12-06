@@ -399,6 +399,16 @@ if (PIXEL_META){
     a.download = 'appel-challenge.ics'; document.body.appendChild(a); a.click(); a.remove();
   });
 
+  /* ---------- La visite : comptée une seule fois par navigateur, sans nom ---------- */
+  try {
+    var vid = localStorage.getItem('challenge_visiteur');
+    if (!vid){
+      vid = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, '');
+      localStorage.setItem('challenge_visiteur', vid);
+    }
+    appel('webi_visite', { p_visiteur: vid, p_page: 'challenge', p_source: utm.utm_source ? SOURCE + ':' + utm.utm_source : SOURCE }).catch(function(){});
+  } catch (e) {}
+
   charger();
   setInterval(function(){ if (!$('reservation').hidden && !envoi) charger(); }, 30000);
 })();
