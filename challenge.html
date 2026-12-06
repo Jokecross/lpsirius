@@ -290,8 +290,7 @@ if (PIXEL_META){
     $('vide').hidden = true;
     if (!jourChoisi || !parJour[jourChoisi]) jourChoisi = cles[0];
     $('jours').innerHTML = cles.map(function(k){
-      var n = parJour[k].length;
-      return '<button type="button" class="jour" data-jour="' + k + '" aria-pressed="' + (k === jourChoisi) + '"><b>' + fJour.format(parJour[k][0]).replace('.', '') + '</b><span>' + n + ' créneau' + (n > 1 ? 'x' : '') + '</span></button>';
+      return '<button type="button" class="jour" data-jour="' + k + '" aria-pressed="' + (k === jourChoisi) + '"><b>' + fJour.format(parJour[k][0]).replace('.', '') + '</b></button>';
     }).join('');
     var nuit = false;
     $('heures').innerHTML = parJour[jourChoisi].map(function(d){
