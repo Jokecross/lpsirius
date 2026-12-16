@@ -25,7 +25,7 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <script>document.documentElement.classList.add('js');
 /* Le lien gratuit /appel : même page, sans paiement. La classe est posée
-   avant l'affichage, pour que les textes du 9,99 € n'apparaissent jamais. */
+   avant l'affichage, pour que les textes du paiement n'apparaissent jamais. */
 if (/^\/appel\/?$/i.test(location.pathname)) document.documentElement.classList.add('gratuit');</script>
 
 <style>
@@ -489,13 +489,16 @@ select.saisie option{background:var(--noir)}
 .paie-alerte strong{color:var(--blanc)}
 .paie-module{margin-top:16px;min-height:180px}
 .paie-attente{display:grid;place-items:center;min-height:180px;font-size:14px;color:var(--texte-2)}
+/* L'ancien prix, barré, à côté du prix réduit. */
+.prix-avant{font-weight:400;opacity:.75;text-decoration-thickness:2px;white-space:nowrap}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #payer{margin-top:16px;width:100%;justify-content:center}
 #payer:disabled{opacity:.45;cursor:not-allowed}
 .paie-note{margin-top:12px;font-size:13px;color:var(--texte-2);text-align:center}
 #envoyer[aria-busy="true"]{cursor:wait;opacity:.85}
 .modal .mention{margin-top:14px;text-align:center;font-size:12px;color:var(--texte-3)}
 .merci{text-align:center;padding:24px 0 8px;outline:none}
-/* Lien gratuit /appel : chaque texte lié au 9,99 € a son pendant. */
+/* Lien gratuit /appel : chaque texte lié au paiement a son pendant. */
 html.gratuit .si-payant,html:not(.gratuit) .si-gratuit{display:none}
 .rond-merci{width:64px;height:64px;margin:0 auto;display:grid;place-items:center;background:var(--rouge)}
 .rond-merci .i{width:28px;height:28px;stroke-width:2.5}
@@ -789,10 +792,10 @@ html.js .r.vu{opacity:1;transform:none}
     </div>
     <div class="faq" id="faq">
       <details class="r"><summary>Je ne sais pas coder, c’est un problème&nbsp;?<span class="plus" aria-hidden="true"></span></summary><p>Non. Les sites et les apps se construisent avec l’IA, sans écrire de code.</p></details>
-      <details class="r"><summary>Combien ça coûte&nbsp;?<span class="plus" aria-hidden="true"></span></summary><p>Le prix d’un resto, grâce au partenariat avec un logiciel IA. On te donne le détail pendant l’appel.<span class="si-payant"> Tu réserves cet appel pour 9,99&nbsp;€, remboursés si tu n’as pas trouvé ton premier client au bout de 7&nbsp;jours.</span><span class="si-gratuit"> L’appel, lui, est gratuit.</span></p></details>
+      <details class="r"><summary>Combien ça coûte&nbsp;?<span class="plus" aria-hidden="true"></span></summary><p>Le prix d’un resto, grâce au partenariat avec un logiciel IA. On te donne le détail pendant l’appel.<span class="si-payant"> Tu réserves cet appel pour 4,99&nbsp;€ au lieu de <s>9,99&nbsp;€</s>, remboursés si tu n’as pas trouvé ton premier client au bout de 7&nbsp;jours.</span><span class="si-gratuit"> L’appel, lui, est gratuit.</span></p></details>
       <details class="r"><summary>Combien de temps par jour&nbsp;?<span class="plus" aria-hidden="true"></span></summary><p>Une à deux heures par jour pendant 7 jours.</p></details>
       <details class="r"><summary>Il me faut une entreprise&nbsp;?<span class="plus" aria-hidden="true"></span></summary><p>Pour facturer ton premier client, il te faudra un statut, par exemple une micro-entreprise. On t’explique comment faire.</p></details>
-      <details class="r"><summary>C’est garanti&nbsp;?<span class="plus" aria-hidden="true"></span></summary><p>Non. Le programme te donne la méthode, les outils et les scripts. Le résultat dépend de ton travail.<span class="si-payant"> Ce que je te rembourse, ce sont les 9,99&nbsp;€ de ta réservation, si tu n’as pas trouvé ton premier client au bout de 7&nbsp;jours (conditions dans nos CGV).</span></p></details>
+      <details class="r"><summary>C’est garanti&nbsp;?<span class="plus" aria-hidden="true"></span></summary><p>Non. Le programme te donne la méthode, les outils et les scripts. Le résultat dépend de ton travail.<span class="si-payant"> Ce que je te rembourse, ce sont les 4,99&nbsp;€ de ta réservation, si tu n’as pas trouvé ton premier client au bout de 7&nbsp;jours (conditions dans nos CGV).</span></p></details>
       <details class="r"><summary>Qui va m’appeler&nbsp;?<span class="plus" aria-hidden="true"></span></summary><p>Un membre de l’équipe d’Anthony, dans les 10 minutes, pour répondre à tes questions et voir si c’est fait pour toi.</p></details>
     </div>
   </div>
@@ -908,8 +911,8 @@ html.js .r.vu{opacity:1;transform:none}
     <!-- Le paiement Whop, dans la même fenêtre -->
     <div id="blocPaiement" hidden>
       <button type="button" class="modal-retour" id="paiementRetour">← Retour</button>
-      <p class="etiquette">Étape 2 — Paiement</p>
-      <h2>Réserve ton appel. <span class="aplat">9,99&nbsp;€.</span></h2>
+      <p class="etiquette">Étape 2 — Paiement · Réduction</p>
+      <h2>Réserve ton appel. <span class="vh">Au lieu de</span> <s class="prix-avant">9,99&nbsp;€</s> <span class="aplat">4,99&nbsp;€.</span></h2>
       <dl class="recap">
         <div><dt>Prénom</dt><dd id="recapPrenom"></dd></div>
         <div><dt>E-mail</dt><dd id="recapEmail"></dd></div>
@@ -918,8 +921,8 @@ html.js .r.vu{opacity:1;transform:none}
       <p class="paie-alerte"><strong>Ton téléphone va sonner juste après le paiement.</strong> Depuis un numéro inconnu&nbsp;: décroche, c’est l’une des conditions de ta garantie.</p>
       <div class="paie-module" id="paiementModule"><p class="paie-attente">Chargement du paiement sécurisé…</p></div>
       <p class="erreur" id="paiementErreur" role="alert" hidden></p>
-      <button type="button" class="bouton" id="payer" disabled>Payer 9,99&nbsp;€</button>
-      <p class="paie-note"><strong>Garantie 7 jours.</strong> Si tu n’as pas trouvé ton premier client au bout de 7 jours, tes 9,99&nbsp;€ te sont remboursés. <a href="#" data-lien="garantie" target="_blank" rel="noopener">Voir les conditions</a></p>
+      <button type="button" class="bouton" id="payer" disabled>Payer 4,99&nbsp;€</button>
+      <p class="paie-note"><strong>Garantie 7 jours.</strong> Si tu n’as pas trouvé ton premier client au bout de 7 jours, tes 4,99&nbsp;€ te sont remboursés. <a href="#" data-lien="garantie" target="_blank" rel="noopener">Voir les conditions</a></p>
       <p class="paie-note">Paiement sécurisé par Whop. Tes coordonnées bancaires ne passent pas par nous. En payant, tu acceptes nos <a href="#" data-lien="cgv" target="_blank" rel="noopener">conditions de vente</a>.</p>
     </div>
 
@@ -953,7 +956,7 @@ var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYm
 
 /* Chaque lead part avec cette source. */
 var SOURCE = 'anthony-sirius';
-/* L'appel à 9,99 € : le plan Whop (plan_…, Whop → Checkout links → ⋯ → Details) et
+/* L'appel à 4,99 € (9,99 € jusqu'au 16/12/2026) : le plan Whop (plan_…, Whop → Checkout links → ⋯ → Details) et
    l'entreprise (biz_…, dans l'adresse du tableau de bord). Vides = pas de
    paiement : le lead part directement chez les setters. */
 var WHOP_PLAN_ID = 'plan_7Kxovd8JdBbBC';
@@ -1147,7 +1150,7 @@ function messageHorsHoraires(){
   /* Le même identifiant que l'envoi du serveur (whop-webhook) : Meta ne
      compte le paiement qu'une fois. */
   function conversionPayee(idLead){
-    if (window.fbq) fbq('track', 'Purchase', { value: 9.99, currency: 'EUR' }, idLead ? { eventID: 'paye-' + idLead } : {});
+    if (window.fbq) fbq('track', 'Purchase', { value: 4.99, currency: 'EUR' }, idLead ? { eventID: 'paye-' + idLead } : {});
   }
 
   /* ---------------- Liens légaux ---------------- */
@@ -1188,7 +1191,7 @@ function messageHorsHoraires(){
   }
   var SUIVI = suivi();
   // Sur le lien gratuit, l'origine est préfixée (appel-meta, appel-tiktok…)
-  // pour ne pas se mélanger avec le lien à 9,99 €. Seulement pour cette
+  // pour ne pas se mélanger avec le lien payant. Seulement pour cette
   // visite : ce qui est retenu dans le navigateur reste l'origine brute.
   if (GRATUIT){
     var base = (SUIVI.utm_source || SUIVI.ref || '').toLowerCase();
@@ -1401,7 +1404,8 @@ function messageHorsHoraires(){
   var PAIEMENT = !GRATUIT && !!WHOP_PLAN_ID && !!WHOP_ACCOUNT_ID;
   var paiement = null;
   if (PAIEMENT){
-    bouton.firstChild.textContent = 'Obtenir l’accès - 9,99\u00a0€ ';
+    bouton.firstChild.textContent = 'Obtenir l’accès - ';
+    bouton.firstChild.after(Object.assign(document.createElement('span'), { innerHTML: '<span class="vh">au lieu de </span><s class="prix-avant">9,99\u00a0€</s> 4,99\u00a0€ ' }));
     document.getElementById('etiquetteForm').textContent = 'Étape 1 — Tes coordonnées';
   }
   if (GRATUIT) bouton.firstChild.textContent = 'Être appelé gratuitement ';
@@ -1492,7 +1496,7 @@ function messageHorsHoraires(){
     bouton.textContent = 'Envoi en cours…';
 
     // Avec le paiement, le lead est créé en « opt-in » : il n'entre dans les
-    // Leads du jour que quand Whop confirme les 9,99 €.
+    // Leads du jour que quand Whop confirme le paiement.
     var idLead = PAIEMENT && !leurre ? uuid() : null;
 
     // Champ leurre rempli = robot : on simule un succès sans rien enregistrer.
